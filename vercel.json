@@ -31,11 +31,11 @@
   "rewrites": [
     {
       "source": "/pagamento-pendente",
-      "destination": "/obrigado.html"
+      "destination": "/obrigado"
     },
     {
       "source": "/pagamento-nao-concluido",
-      "destination": "/obrigado.html"
+      "destination": "/obrigado"
     }
   ]
 }
