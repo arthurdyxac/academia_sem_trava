@@ -1,9 +1,7 @@
 (()=>{
- const fallback='https://pay.kiwify.com.br/SLXqsH2';
  let busy=false;
- const config=fetch('/api/checkout-config').then(r=>r.json()).catch(()=>({provider:'kiwify'}));
  document.querySelectorAll('.checkout-link').forEach(link=>{
-  link.href=fallback;link.removeAttribute('target');
+  link.href='#oferta';link.removeAttribute('target');
   link.addEventListener('click',async event=>{
    event.preventDefault();if(busy)return;busy=true;
    const label=link.textContent;link.textContent='Abrindo pagamento…';link.setAttribute('aria-busy','true');
@@ -11,7 +9,6 @@
    if(!message){message=document.createElement('p');message.id='checkout-message';message.setAttribute('role','alert');message.style.cssText='color:#ff858b;font-size:.9rem';link.after(message)}
    message.textContent='';
    try{
-    if((await config).provider!=='mercadopago'){location.assign(fallback);return}
     let key=localStorage.getItem('ast_checkout_key');
     if(!key){key=crypto.randomUUID();localStorage.setItem('ast_checkout_key',key)}
     const response=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json','Idempotency-Key':key},body:JSON.stringify({offerId:'completo'})});
@@ -23,5 +20,4 @@
    finally{busy=false;link.textContent=label;link.removeAttribute('aria-busy')}
   });
  });
- config.then(c=>{const el=document.getElementById('checkout-provider');if(el)el.textContent=c.provider==='mercadopago'?'Checkout seguro Mercado Pago':'Checkout seguro Kiwify'});
 })();
