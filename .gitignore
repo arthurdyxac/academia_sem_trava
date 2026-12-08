@@ -2,3 +2,7 @@
 Thumbs.db
 .vercel
 *.log
+
+node_modules/
+dist/
+.env*

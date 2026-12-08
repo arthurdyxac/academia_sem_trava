@@ -11,6 +11,31 @@
           "value": "public, max-age=31536000, immutable"
         }
       ]
+    },
+    {
+      "source": "/obrigado",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    }
+  ],
+  "outputDirectory": "dist",
+  "buildCommand": "npm run build",
+  "rewrites": [
+    {
+      "source": "/pagamento-pendente",
+      "destination": "/obrigado.html"
+    },
+    {
+      "source": "/pagamento-nao-concluido",
+      "destination": "/obrigado.html"
     }
   ]
 }
