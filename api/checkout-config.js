@@ -11,7 +11,12 @@ module.exports=async(req,res)=>{
   if(process.env.BREVO_API_KEY&&process.env.BREVO_SENDER_EMAIL)try{
    const options={headers:{'api-key':process.env.BREVO_API_KEY.trim(),Accept:'application/json'},signal:AbortSignal.timeout(5000)};
    const account=await fetch('https://api.brevo.com/v3/account',options);
-   if(!account.ok){console.error(JSON.stringify({event:'brevo_configuration_check',httpStatus:account.status}));}
+   if(!account.ok){
+    const error=await account.json().catch(()=>({}));
+    const message=String(error.message||'');
+    const reason=/permission|scope|access.*denied|not authorized.*resource/i.test(message)?'credential_scope_restricted':/ip.*(authoriz|allow|block)|unrecogniz.*ip/i.test(message)?'ip_not_authorized':/key|authenticat/i.test(message)?'authentication_rejected':'provider_rejected';
+    console.error(JSON.stringify({event:'brevo_configuration_check',httpStatus:account.status,code:typeof error.code==='string'?error.code.replace(/[^a-zA-Z0-9_-]/g,'').slice(0,80):null,reason}));
+   }
    else{
     const details=await account.json();
     const senders=await fetch('https://api.brevo.com/v3/senders',{...options,signal:AbortSignal.timeout(5000)});
