@@ -13,6 +13,8 @@ module.exports=async(req,res)=>{
   if(!approved(order,record))return reply(res,200,{status:'pending'});
   let result={emailStatus:'pending',needsEmail:false};
   try{result=await fulfill(order,record)}catch{console.error('fulfillment_pending')}
-  return reply(res,200,{status:'approved',purchaseEventId:'ast_Purchase_'+order.id,emailStatus:result.emailStatus,needsEmail:result.needsEmail});
+  let conversion=null;try{conversion=await store.read('meta/ast_Purchase_'+order.id+'.json')}catch{};
+  const purchaseEventId=conversion&&Date.now()/1000-conversion.eventTime<86400?'ast_Purchase_'+order.id:null;
+  return reply(res,200,{status:'approved',purchaseEventId,emailStatus:result.emailStatus,needsEmail:result.needsEmail});
  }catch{return reply(res,503,{error:'temporarily_unavailable'})}
 };

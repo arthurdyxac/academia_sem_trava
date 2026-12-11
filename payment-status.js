@@ -11,6 +11,7 @@
  }catch{}
  // Remove the bearer capability and provider parameters before any further navigation.
  history.replaceState(null,'',location.pathname);
+ window.dispatchEvent(new Event('ast-payment-url-clean'));
  async function post(path,extra={}){const r=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...purchase,...extra})});const d=await r.json();if(!r.ok)throw Error(d.error||'request_failed');return d}
  function pending(){heading.textContent='Estamos conferindo seu pagamento.';lead.textContent='Se você pagou agora, a atualização pode levar alguns instantes.';badge.textContent='Aguardando confirmação'}
  async function check(){

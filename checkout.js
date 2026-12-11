@@ -15,7 +15,7 @@
     const data=await response.json();
     if(!response.ok){if(data.error==='checkout_expired')localStorage.removeItem('ast_checkout_key');throw Error('checkout')}
     localStorage.setItem('ast_purchase',JSON.stringify({orderId:data.orderId,token:data.token}));
-    if(window.fbq)fbq('track','InitiateCheckout',{value:19.90,currency:'BRL'},{eventID:'ast_InitiateCheckout_'+data.orderId});
+    try{const eventID='ast_InitiateCheckout_'+data.orderId;if(window.fbq&&!localStorage.getItem(eventID)){fbq('track','InitiateCheckout',{value:19.90,currency:'BRL'},{eventID});localStorage.setItem(eventID,'1')}}catch{}
     location.assign(data.checkoutUrl);
    }catch{message.textContent='Não conseguimos abrir o pagamento agora. Tente novamente em instantes.'}
    finally{busy=false;link.textContent=label;link.removeAttribute('aria-busy')}
