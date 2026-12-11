@@ -18,7 +18,9 @@
   try{
    const state=await post('/api/status');
    if(state.status==='approved'){
-    approved=true;clearTimeout(timer);history.replaceState(null,'','/obrigado');
+    approved=true;clearTimeout(timer);
+    try{const key='meta_'+state.purchaseEventId;if(window.fbq&&state.purchaseEventId&&!localStorage.getItem(key)){fbq('track','Purchase',{value:19.90,currency:'BRL'},{eventID:state.purchaseEventId});localStorage.setItem(key,'1')}}catch{}
+history.replaceState(null,'','/obrigado');
     heading.innerHTML='Obrigado pela <span>confiança.</span>';lead.textContent='Seu Academia Sem Trava está liberado. Toque no botão abaixo para abrir a pasta com os 8 materiais e começar.';badge.textContent='✓ Pagamento confirmado';
     document.querySelector('.secure').textContent='Compra concluída • acesso liberado';
     delivery.hidden=false;buttons.forEach(b=>b.hidden=false);document.getElementById('access-note').hidden=false;

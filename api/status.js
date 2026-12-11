@@ -13,6 +13,6 @@ module.exports=async(req,res)=>{
   if(!approved(order,record))return reply(res,200,{status:'pending'});
   let result={emailStatus:'pending',needsEmail:false};
   try{result=await fulfill(order,record)}catch{console.error('fulfillment_pending')}
-  return reply(res,200,{status:'approved',emailStatus:result.emailStatus,needsEmail:result.needsEmail});
+  return reply(res,200,{status:'approved',purchaseEventId:'ast_Purchase_'+order.id,emailStatus:result.emailStatus,needsEmail:result.needsEmail});
  }catch{return reply(res,503,{error:'temporarily_unavailable'})}
 };
