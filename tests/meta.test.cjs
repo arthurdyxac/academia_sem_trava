@@ -20,3 +20,5 @@ test('CAPI: authenticated payment fields, privacy, persistent deduplication and 
  assert.equal(meta.context({headers:{'x-vercel-forwarded-for':'192.0.2.1',cookie:'_fbp=fb.1.123.456; _fbc=fb.1.123.click'}}).client_ip_address,'192.0.2.1');
  global.fetch=async()=>{throw Error('network')};await assert.doesNotReject(meta.track('InitiateCheckout',record,{id:'ORDFAIL'}));assert.equal(map.get('meta/ast_InitiateCheckout_ORDFAIL.json').data.status,'pending');
 });
+
+test('official production domains accepted, unrelated origins rejected',()=>{const {allowedOrigin}=require('../lib/catalog.cjs');assert(allowedOrigin('https://academia-sem-trava.vercel.app'));assert(allowedOrigin('https://academiasemtrava.dyxaclabs.com'));assert(!allowedOrigin('https://attacker.example'));assert(!allowedOrigin(undefined))});

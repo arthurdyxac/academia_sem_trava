@@ -1,11 +1,11 @@
 const meta=require('../lib/meta.cjs');
 const crypto=require('node:crypto');
 const {mp,reply,hash}=require('../lib/payments.cjs');
-const {OFFERS,site,configured}=require('../lib/catalog.cjs');
+const {OFFERS,site,configured,allowedOrigin}=require('../lib/catalog.cjs');
 const store=require('../lib/store.cjs');
 module.exports=async(req,res)=>{
  if(req.method!=='POST')return reply(res,405,{error:'method_not_allowed'});
- if(req.headers.origin!==site())return reply(res,403,{error:'invalid_origin'});
+ if(!allowedOrigin(req.headers.origin))return reply(res,403,{error:'invalid_origin'});
  if(!configured())return reply(res,503,{error:'checkout_unavailable'});
  const offer=OFFERS[req.body?.offerId];
  const key=req.headers['idempotency-key'];
